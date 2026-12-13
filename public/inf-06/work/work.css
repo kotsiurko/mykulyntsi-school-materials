@@ -1,0 +1,342 @@
+/* Різдвяні стилі для HTML-робіт учнів 6 класу */
+
+:root {
+  --christmas-red: #b91c32;
+  --christmas-red-dark: #821626;
+  --christmas-green: #157347;
+  --christmas-green-dark: #0d4d31;
+  --christmas-gold: #f6c453;
+  --snow: #fffaf2;
+  --ink: #243126;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  padding: 48px 20px;
+  color: var(--ink);
+  font-family: Georgia, "Times New Roman", serif;
+  line-height: 1.7;
+  background:
+    radial-gradient(circle at 12% 20%, rgba(255, 255, 255, 0.95) 0 3px, transparent 4px),
+    radial-gradient(circle at 78% 12%, rgba(255, 255, 255, 0.8) 0 2px, transparent 3px),
+    radial-gradient(circle at 38% 75%, rgba(255, 255, 255, 0.75) 0 2px, transparent 3px),
+    linear-gradient(145deg, #153f32 0%, #1d6045 55%, #b91c32 140%);
+  background-size: 180px 180px, 230px 230px, 150px 150px, cover;
+}
+
+body::before,
+body::after {
+  content: "❄";
+  position: fixed;
+  z-index: -1;
+  color: rgba(255, 255, 255, 0.16);
+  font-size: 160px;
+  line-height: 1;
+}
+
+body::before {
+  top: 18px;
+  left: 24px;
+}
+
+body::after {
+  right: 28px;
+  bottom: 18px;
+  content: "🎄";
+  font-size: 130px;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: var(--christmas-green-dark);
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+h1 {
+  margin: 0 0 24px;
+  color: var(--christmas-red-dark);
+  font-size: clamp(2rem, 7vw, 3.6rem);
+  text-align: center;
+  text-shadow: 2px 2px 0 var(--christmas-gold);
+}
+
+h1::before {
+  content: "🎄 ";
+}
+
+h1::after {
+  content: " ✨";
+}
+
+h2 {
+  margin: 32px 0 12px;
+  font-size: clamp(1.6rem, 5vw, 2.25rem);
+  border-bottom: 3px solid var(--christmas-gold);
+  padding-bottom: 8px;
+}
+
+h3,
+h4,
+h5,
+h6 {
+  margin: 24px 0 10px;
+}
+
+p {
+  max-width: 75ch;
+  margin: 12px 0;
+  font-size: 1.1rem;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 24px auto;
+  border: 8px solid var(--snow);
+  border-radius: 22px;
+  box-shadow:
+    0 12px 28px rgba(21, 52, 38, 0.28),
+    0 0 0 4px var(--christmas-gold);
+}
+
+a {
+  color: var(--christmas-red-dark);
+  font-weight: bold;
+  text-decoration-thickness: 2px;
+  text-decoration-color: var(--christmas-gold);
+  text-underline-offset: 4px;
+}
+
+a:hover {
+  color: var(--christmas-green);
+}
+
+ul,
+ol {
+  margin: 16px 0;
+  padding-left: 28px;
+}
+
+ul li,
+ol li {
+  margin: 8px 0;
+  padding-left: 6px;
+}
+
+ul li::marker {
+  content: "★ ";
+  color: var(--christmas-red);
+}
+
+ol li::marker {
+  color: var(--christmas-red);
+  font-weight: bold;
+}
+
+table {
+  width: 100%;
+  margin: 24px 0;
+  border-collapse: collapse;
+  overflow: hidden;
+  border: 2px solid var(--christmas-green);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.96);
+}
+
+th,
+td {
+  padding: 12px;
+  border: 1px solid #c9d6cb;
+  text-align: left;
+}
+
+th {
+  color: white;
+  background: var(--christmas-green);
+}
+
+tr:nth-child(even) td {
+  background: #fff7e8;
+}
+
+blockquote {
+  margin: 24px 0;
+  padding: 18px 22px;
+  border-left: 6px solid var(--christmas-gold);
+  border-radius: 0 12px 12px 0;
+  background: rgba(255, 250, 242, 0.94);
+  font-style: italic;
+}
+
+hr {
+  height: 3px;
+  margin: 32px 0;
+  border: 0;
+  background: linear-gradient(90deg, transparent, var(--christmas-gold), var(--christmas-red), var(--christmas-gold), transparent);
+}
+
+strong,
+b {
+  color: var(--christmas-red-dark);
+}
+
+em,
+i {
+  color: var(--christmas-green-dark);
+}
+
+code,
+pre {
+  border-radius: 8px;
+  background: #eef4ef;
+  font-family: Consolas, "Courier New", monospace;
+}
+
+code {
+  padding: 2px 6px;
+  color: var(--christmas-red-dark);
+}
+
+pre {
+  max-width: 100%;
+  margin: 20px 0;
+  padding: 18px;
+  overflow-x: auto;
+  border: 1px solid #b9cbbd;
+}
+
+form {
+  margin: 24px 0;
+  padding: 20px;
+  border: 2px solid rgba(246, 196, 83, 0.9);
+  border-radius: 18px;
+  background: rgba(255, 250, 242, 0.96);
+}
+
+input,
+textarea,
+select,
+button {
+  font: inherit;
+}
+
+input,
+textarea,
+select {
+  width: 100%;
+  margin: 6px 0 16px;
+  padding: 11px 13px;
+  border: 2px solid #bdcbbc;
+  border-radius: 10px;
+  background: white;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: var(--christmas-green);
+  outline: 3px solid rgba(246, 196, 83, 0.55);
+}
+
+button,
+input[type="submit"],
+input[type="button"] {
+  display: inline-block;
+  width: auto;
+  margin: 8px 4px 8px 0;
+  padding: 11px 18px;
+  border: 0;
+  border-radius: 999px;
+  color: white;
+  background: var(--christmas-red);
+  box-shadow: 0 5px 0 var(--christmas-red-dark);
+  cursor: pointer;
+}
+
+button:hover,
+input[type="submit"]:hover,
+input[type="button"]:hover {
+  background: var(--christmas-green);
+  box-shadow: 0 5px 0 var(--christmas-green-dark);
+}
+
+body > h1,
+body > h2,
+body > h3,
+body > h4,
+body > h5,
+body > h6,
+body > p,
+body > ul,
+body > ol,
+body > table,
+body > blockquote,
+body > pre,
+body > form,
+body > hr,
+body > div {
+  max-width: 900px;
+  margin-right: auto;
+  margin-left: auto;
+}
+
+body > p,
+body > ul,
+body > ol,
+body > table,
+body > blockquote,
+body > pre,
+body > form,
+body > hr,
+body > div {
+  background-clip: padding-box;
+}
+
+body > p:first-of-type,
+body > div {
+  background: rgba(255, 250, 242, 0.96);
+}
+
+body > p:first-of-type {
+  padding: 18px 22px;
+  border-radius: 16px;
+  box-shadow: 0 10px 24px rgba(21, 52, 38, 0.18);
+}
+
+body > div {
+  margin-top: 20px;
+  margin-bottom: 20px;
+  padding: 20px;
+  border-radius: 18px;
+}
+
+@media (max-width: 600px) {
+  body {
+    padding: 24px 12px;
+  }
+
+  h1::before,
+  h1::after {
+    display: block;
+  }
+
+  th,
+  td {
+    padding: 8px;
+  }
+}

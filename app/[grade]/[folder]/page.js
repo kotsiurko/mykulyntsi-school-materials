@@ -52,7 +52,7 @@ export default function FolderPage({ params }) {
               <li key={idx} className="mb-2">
                 <a
                   href={`/${grade}/${encodeURIComponent(
-                    folder
+                    folder,
                   )}/${encodeURIComponent(file)}`}
                   {...(!isHtml && { download: true })}
                   {...(isHtml && {
