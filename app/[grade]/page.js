@@ -80,17 +80,28 @@ export default function ClassPage({ params }) {
       <h2 className="text-lg font-semibold mb-3">Файли</h2>
       {classFiles.length > 0 ? (
         <ul className="mb-6">
-          {classFiles.map((file, idx) => (
-            <li key={idx} className="mb-2">
-              <a
-                href={`/${className}/${encodeURIComponent(file)}`}
-                download
-                className="block px-4 py-3 bg-[color:var(--surface)] hover:bg-[color:var(--surface-hover)] rounded-lg shadow text-[color:color-mix(in srgb,var(--foreground) 85%, white 15%)]"
-              >
-                {file}
-              </a>
-            </li>
-          ))}
+          {classFiles.map((file, idx) => {
+            const isHtml =
+              file.toLowerCase().endsWith(".html") ||
+              file.toLowerCase().endsWith(".htm");
+
+            return (
+              <li key={idx} className="mb-2">
+                <a
+                  href={`/${className}/${encodeURIComponent(file)}`}
+                  {...(!isHtml && { download: true })}
+                  {...(isHtml && {
+                    target: "_blank",
+                    rel: "noopener noreferrer",
+                  })}
+                  className="block px-4 py-3 bg-[color:var(--surface)] hover:bg-[color:var(--surface-hover)] rounded-lg shadow text-[color:color-mix(in srgb,var(--foreground) 85%, white 15%)]"
+                >
+                  {isHtml ? "🌐 " : ""}
+                  {file}
+                </a>
+              </li>
+            );
+          })}
         </ul>
       ) : (
         <p className="mb-6 text-[color:var(--muted)]">Файлів немає</p>

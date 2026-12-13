@@ -43,19 +43,30 @@ export default function FolderPage({ params }) {
 
       {files.length > 0 ? (
         <ul>
-          {files.map((file, idx) => (
-            <li key={idx} className="mb-2">
-              <a
-                href={`/${grade}/${encodeURIComponent(
-                  folder
-                )}/${encodeURIComponent(file)}`}
-                download
-                className="block px-4 py-3 bg-[color:var(--background)] hover:bg-[color:var(--surface-hover)] rounded-lg shadow text-[color:color-mix(in srgb,var(--foreground) 85%, white 15%)]"
-              >
-                {file}
-              </a>
-            </li>
-          ))}
+          {files.map((file, idx) => {
+            const isHtml =
+              file.toLowerCase().endsWith(".html") ||
+              file.toLowerCase().endsWith(".htm");
+
+            return (
+              <li key={idx} className="mb-2">
+                <a
+                  href={`/${grade}/${encodeURIComponent(
+                    folder
+                  )}/${encodeURIComponent(file)}`}
+                  {...(!isHtml && { download: true })}
+                  {...(isHtml && {
+                    target: "_blank",
+                    rel: "noopener noreferrer",
+                  })}
+                  className="block px-4 py-3 bg-[color:var(--background)] hover:bg-[color:var(--surface-hover)] rounded-lg shadow text-[color:color-mix(in srgb,var(--foreground) 85%, white 15%)]"
+                >
+                  {isHtml ? "🌐 " : ""}
+                  {file}
+                </a>
+              </li>
+            );
+          })}
         </ul>
       ) : (
         <p className="text-[color:var(--muted)]">Файлів у папці немає</p>
